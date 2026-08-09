@@ -2,17 +2,19 @@ package com.example.notification.controller;
 
 import org.springframework.web.bind.annotation.*;
 import com.example.notification.dto.NotificationDTO;
+import org.springframework.beans.factory.annotation.Autowired;
+import com.example.notification.service.NotificationService;
+import com.example.notification.exception.NotificationNotFoundException;
 
 @RestController
 @RequestMapping("/notifications")
 public class NotificationController {
-    @GetMapping
-    public List<NotificationDTO> getAllNotifications() {
-        return new ArrayList<>(); // Placeholder for actual implementation
-    }
+    @Autowired
+    private NotificationService notificationService;
 
-    @PostMapping
-    public void createNotification(@RequestBody NotificationDTO notification) {
-        // Placeholder for creating a notification
+    @GetMapping("/{id}")
+    public NotificationDTO getNotificationById(@PathVariable Long id) {
+        return notificationService.getNotificationById(id)
+                .orElseThrow(() -> new NotificationNotFoundException("Notification not found"));
     }
 }
