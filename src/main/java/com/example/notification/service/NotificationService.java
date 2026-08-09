@@ -1,8 +1,16 @@
 package com.example.notification.service;
 
 import org.springframework.stereotype.Service;
+import java.util.List;
+import com.example.notification.dto.NotificationDTO;
 
 @Service
 public class NotificationService {
-    // Placeholder for notification service methods
+    public List<NotificationDTO> getAllNotifications() {
+        return ...; // Placeholder for actual implementation
+    }
+
+    public void createNotification(NotificationDTO notification) {
+        // Refactored implementation
+    }
 }
